@@ -65,8 +65,8 @@ docker compose up -d --build
 ```
 
 Services:
-- **web** → `https://sessao-marcada.artbarros.tech`
-- **api** → `https://api.sessao-marcada.artbarros.tech`
+- **web** → `https://WEB.com`
+- **api** → `https://API.com`
 - **db** → internal Postgres (not exposed publicly)
 
 Database migrations run automatically on API container startup.

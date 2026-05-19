@@ -1,0 +1,22 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "..",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
+    "noEmit": true,
+    "rootDir": "..",
+    "strictNullChecks": true,
+    "types": ["node", "vitest/globals", "supertest"],
+    "paths": {
+      "@/*": ["src/*"],
+      "@nestjs/*": ["node_modules/@nestjs/*"],
+      "@t3-oss/env-core": ["node_modules/@t3-oss/env-core/dist/index.d.ts"],
+      "drizzle-orm": ["node_modules/drizzle-orm"],
+      "drizzle-orm/*": ["node_modules/drizzle-orm/*"],
+      "postgres": ["node_modules/postgres"]
+    }
+  },
+  "include": ["./**/*.ts", "../src/**/*.ts"],
+  "exclude": ["../dist", "../node_modules"]
+}

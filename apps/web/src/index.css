@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Project design tokens */
+  --color-brand: var(--brand);
+  --color-yellow: var(--yellow);
+  --font-head: var(--font-head);
+  --font-body: var(--font-body);
+}
+
+:root {
+  --radius: 0rem;
+
+  --background: #fafaf8;
+  --foreground: #1a1a18;
+  --card: #fafaf8;
+  --card-foreground: #1a1a18;
+  --primary: #e18323;
+  --primary-foreground: #1a1a18;
+  --secondary: #f5e642;
+  --secondary-foreground: #1a1a18;
+  --muted: #f0efeb;
+  --muted-foreground: #666660;
+  --destructive: #d63031;
+  --border: #1a1a18;
+  --ring: #e18323;
+
+  /* Neo-brutalist project tokens */
+  --brand: #e18323;
+  --yellow: #f5e642;
+  --bg: #fafaf8;
+  --text: #1a1a18;
+  --border-color: #1a1a18;
+  --shadow-sm: 2px 2px 0 #1a1a18;
+  --shadow-md: 4px 4px 0 #1a1a18;
+  --shadow-lg: 6px 6px 0 #1a1a18;
+
+  --font-head: "Oswald", sans-serif;
+  --font-body: "Oswald", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  color: var(--text);
+  background: var(--bg);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+input[type="date"] {
+  cursor: pointer;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]):not([data-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+[role="button"][aria-disabled="true"],
+[role="button"][data-disabled="true"] {
+  cursor: not-allowed;
+}
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+@utility page-shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+@utility page-shell-gutters {
+  @media (width <= 80rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility neo-hover-lift {
+  transition-duration: 120ms;
+  transition-property: transform, box-shadow;
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translate(-0.125rem, -0.125rem);
+  }
+}

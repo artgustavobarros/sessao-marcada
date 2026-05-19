@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.dev
+.env.test
+.env.prod
+*.log
+.claude
+.codex
+openspec

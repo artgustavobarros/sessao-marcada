@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.tanstack/
+.env
+*.log
+.claude
+.codex
+openspec
+AGENTS.md
+.agents

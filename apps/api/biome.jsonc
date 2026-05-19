@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/nestjs",
+    "ultracite/biome/vitest"
+  ],
+  "formatter": {
+    "enabled": true
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "rules": {
+      "nursery": {
+        "useSortedClasses": "error"
+      },
+      "performance": {
+        "noNamespaceImport": "off"
+      }
+    }
+  },
+  "files": {
+    "includes": [
+      "!api",
+      // Biome v2 does not support legacy TypeScript parameter decorators
+      // (@Body, @Param, @Inject) used by NestJS. TypeScript enforces safety here.
+      "!src/events/presentation/events.controller.ts",
+      "!src/events/infrastructure/drizzle/drizzle-event.repository.ts",
+      "!src/users/presentation/users.controller.ts",
+      "!src/users/infrastructure/drizzle-user.repository.ts",
+      // CJS files: Biome auto-fix changes __dirname to import.meta.dirname which
+      // breaks NestJS/CommonJS compilation. Exclude from all Biome processing.
+      "!dist",
+      "!src/main.ts",
+      "!scripts/db-reset.ts"
+    ]
+  }
+}

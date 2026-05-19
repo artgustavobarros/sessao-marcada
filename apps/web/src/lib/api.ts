@@ -252,6 +252,10 @@ export const api = {
     return apiFetch<BestDateResult[]>(`/events/${slug}/best-dates`);
   },
 
+  getUsers(): Promise<UserResult[]> {
+    return apiFetch<UserResult[]>("/users");
+  },
+
   updateCurrentUser(data: UpdateUserInput): Promise<UserResult> {
     return apiFetch<UserResult>("/users/me", { method: "PATCH", data });
   },

@@ -52,6 +52,11 @@ export class DrizzleUserRepository implements IUserRepository {
     }
   }
 
+  async findAll(): Promise<User[]> {
+    const rows = await this.db.select().from(users);
+    return rows.map((row) => this.toDomain(row));
+  }
+
   async findByEmail(email: string): Promise<User | null> {
     const rows = await this.db
       .select()

@@ -36,6 +36,8 @@ import { type LoginDto, LoginSchema } from "../application/login/login.dto";
 import { InvalidLoginCredentialsError } from "../application/login/login.errors";
 // biome-ignore lint/style/useImportType: Nest DI needs runtime metadata.
 import { LoginUseCase } from "../application/login/login.use-case";
+// biome-ignore lint/style/useImportType: Nest DI needs runtime metadata.
+import { GetAllUsersUseCase } from "../application/get-all-users/get-all-users.use-case";
 import {
   type PromoteToAdminDto,
   PromoteToAdminSchema,
@@ -119,6 +121,7 @@ const AUTH_COOKIE_OPTIONS = {
 export class UsersController {
   constructor(
     private readonly loginUseCase: LoginUseCase,
+    private readonly getAllUsersUseCase: GetAllUsersUseCase,
     private readonly promoteToAdminUseCase: PromoteToAdminUseCase,
     private readonly refreshSessionUseCase: RefreshSessionUseCase,
     private readonly signUpUseCase: SignUpUseCase,
@@ -198,6 +201,23 @@ export class UsersController {
       }
       throw err;
     }
+  }
+
+  @Get("users")
+  @UseGuards(RolesGuard)
+  @Roles("super_admin")
+  @HttpCode(HttpStatus.OK)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List all users (super_admin only)" })
+  @ApiResponse({
+    status: 200,
+    description: "All users",
+    schema: { type: "array", items: userResponseSchema },
+  })
+  @ApiResponse({ status: 401, description: "Missing or invalid token" })
+  @ApiResponse({ status: 403, description: "Insufficient permissions" })
+  async getAllUsers() {
+    return this.getAllUsersUseCase.execute();
   }
 
   @Post("users/:id/promote-to-admin")

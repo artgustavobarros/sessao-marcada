@@ -24,6 +24,7 @@ export type UpdateUserProfileResult =
 
 export interface IUserRepository {
   create(input: CreateUserInput): Promise<CreateUserResult>;
+  findAll(): Promise<User[]>;
   findByEmail(email: string): Promise<User | null>;
   findById(id: string): Promise<User | null>;
   updateProfileById(

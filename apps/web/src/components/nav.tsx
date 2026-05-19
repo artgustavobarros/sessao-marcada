@@ -24,6 +24,16 @@ export function Nav() {
           sessão<span className="max-h-fit text-white italic">marcada</span>
         </Link>
         <div className="flex gap-4">
+          {user?.role === "super_admin" && (
+            <Button
+              asChild
+              className="neo-hover-lift rounded-none border-2 border-[#1a1a18] bg-background font-bold font-head text-[#1a1a18] shadow-[2px_2px_0_#1a1a18]"
+              size="sm"
+              variant="outline"
+            >
+              <Link to="/admin/users">Gerenciar usuários</Link>
+            </Button>
+          )}
           {canManageEvents && (
             <Button
               asChild

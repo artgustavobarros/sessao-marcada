@@ -4,6 +4,7 @@ import { DrizzleRefreshTokenRepository } from "../auth/drizzle-refresh-token.rep
 import { REFRESH_TOKEN_REPOSITORY } from "../auth/refresh-token.repository";
 import { DRIZZLE, type DrizzleDb } from "../database/database.module";
 import { ChangePasswordUseCase } from "./application/change-password/change-password.use-case";
+import { GetAllUsersUseCase } from "./application/get-all-users/get-all-users.use-case";
 import { LoginUseCase } from "./application/login/login.use-case";
 import { PromoteToAdminUseCase } from "./application/promote-to-admin/promote-to-admin.use-case";
 import { RefreshSessionUseCase } from "./application/refresh-session/refresh-session.use-case";
@@ -75,6 +76,11 @@ import { UsersController } from "./presentation/users.controller";
       useFactory: (sessionTokenService: SessionTokenService) =>
         new RefreshSessionUseCase(sessionTokenService),
       inject: [SessionTokenService],
+    },
+    {
+      provide: GetAllUsersUseCase,
+      useFactory: (repo: DrizzleUserRepository) => new GetAllUsersUseCase(repo),
+      inject: [DrizzleUserRepository],
     },
     {
       provide: PromoteToAdminUseCase,

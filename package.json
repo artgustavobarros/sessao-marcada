@@ -1,0 +1,20 @@
+{
+  "name": "sessao-marcada",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "test": "turbo test"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4"
+  },
+  "packageManager": "yarn@1.22.22",
+  "resolutions": {
+    "date-fns": "4.1.0"
+  }
+}
